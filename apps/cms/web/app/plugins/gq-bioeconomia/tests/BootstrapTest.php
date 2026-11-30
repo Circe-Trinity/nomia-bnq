@@ -56,6 +56,8 @@ test( 'the document settings load in the block editor', function () {
 	expect( $GLOBALS['gq_bioeconomia_test_state']['enqueued_scripts'] )->toContain( EditorAssets::DOCUMENT_HANDLE )
 		->and( $document['deps'] )
 		->toContain( 'wp-plugins' )
+		// The YouTube-only embed filters core/embed's variations with `wp.hooks`.
+		->toContain( 'wp-hooks' )
 		// `wp-editor`, not `wp-edit-post`: the document setting panel moved in
 		// WordPress 6.6 and `wp.editPost` only re-exports it, deprecated.
 		->toContain( 'wp-editor' )

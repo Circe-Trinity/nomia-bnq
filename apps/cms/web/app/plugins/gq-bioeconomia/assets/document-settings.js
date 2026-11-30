@@ -1,10 +1,11 @@
 /*
- * The document-level editor additions: the page background panel and the
- * Bioeconomia button variation. Blocks register from their own
- * `blocks/<id>/index.js`.
+ * The document-level editor additions: the page background panel, the
+ * Bioeconomia button variation and the YouTube-only embed. Blocks register
+ * from their own `blocks/<id>/index.js`.
  */
 (() => {
   const { registerBlockVariation } = window.wp.blocks;
+  const { addFilter } = window.wp.hooks;
   const { Button, ColorPicker } = window.wp.components;
   const { useDispatch, useSelect } = window.wp.data;
   /*
@@ -123,6 +124,22 @@
     },
     scope: ["inserter"],
   });
+  /*
+   * `core/embed` offers only its YouTube variation: YouTube is the one video
+   * service the Frontend's consent catalog declares (CONSENT_SERVICES), so an
+   * iframe from any other provider would be blocked there anyway. The
+   * variations are filtered as the block registers, which works whichever of
+   * this script and the editor's core-block registration runs first.
+   */
+  addFilter("blocks.registerBlockType", "gq-bioeconomia/youtube-only-embed", (settings, name) =>
+    name === "core/embed" && Array.isArray(settings.variations)
+      ? {
+          ...settings,
+          variations: settings.variations.filter((variation) => variation.name === "youtube"),
+        }
+      : settings,
+  );
+
   registerPlugin("gq-bioeconomia-page-background", {
     render: PageBackgroundPanel,
   });
