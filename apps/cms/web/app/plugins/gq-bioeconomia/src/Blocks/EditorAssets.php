@@ -31,7 +31,7 @@ final class EditorAssets {
 	/** Shared editor runtime and style. */
 	public const HANDLE = 'gq-bioeconomia-editor';
 
-	/** The page background panel and the button variation. */
+	/** The page background panel, the button variation and the YouTube-only embed. */
 	public const DOCUMENT_HANDLE = 'gq-bioeconomia-document-settings';
 
 	/**
@@ -76,6 +76,7 @@ final class EditorAssets {
 				// re-exports it behind a deprecation notice.
 				'wp-editor',
 				'wp-element',
+				'wp-hooks',
 				'wp-i18n',
 				'wp-plugins',
 			],

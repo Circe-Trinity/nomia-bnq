@@ -31,11 +31,15 @@ final class BlockPolicy {
 	 *
 	 * The static core blocks after `core/button` each save their complete HTML,
 	 * which Astro renders with `wp-core-blocks.css`. Blocks that only render on
-	 * the server (query, navigation, latest posts, embeds, social icons) or need
+	 * the server (query, navigation, latest posts, social icons) or need
 	 * WordPress's interactivity scripts (accordion, tabs) stay out, as do the
 	 * raw-HTML blocks (custom HTML, classic).
 	 * Site Logo is dynamic, but GQ Design resolves and renders it in the header
 	 * and footer patterns edited through the post editor.
+	 * Embed saves only its URL; the editor offers just its YouTube variation
+	 * (`assets/document-settings.js`). WordPress's rendered content carries the
+	 * oEmbed iframe, and Astro's `CoreEmbed` builds it from the URL for pages
+	 * rendered from their blocks; both become YouTube consent placeholders.
 	 */
 	private const CORE_BLOCKS = [
 		'core/paragraph',
@@ -56,6 +60,7 @@ final class BlockPolicy {
 		'core/gallery',
 		'core/audio',
 		'core/video',
+		'core/embed',
 		'core/table',
 		'core/separator',
 		'core/spacer',

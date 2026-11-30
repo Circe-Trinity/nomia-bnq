@@ -92,7 +92,7 @@ test('allowed block types keep the editor focused on supported Nomia content', f
 		->and( $allowed )->not->toContain( 'core/query' )
 		->and( $allowed )->not->toContain( 'core/latest-posts' )
 		->and( $allowed )->not->toContain( 'core/accordion' )
-		->and( $allowed )->not->toContain( 'core/embed' );
+		->and( $allowed )->toContain( 'core/embed' );
 } );
 
 test('the pattern editor allows the site logo without widening an existing allowlist', function () {

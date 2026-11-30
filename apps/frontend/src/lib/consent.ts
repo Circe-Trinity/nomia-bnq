@@ -11,6 +11,7 @@ import ops from "../../../../gq.ops.json";
 import { CONSENT_SERVICES, MEDIA_HOSTS } from "./content";
 import type { NomiaContent } from "./nomia-content";
 import type { WpParsedBlock } from "./wp-blocks";
+import { withYoutubeEmbed } from "./wp-embeds";
 
 /** The Site's own hosts besides the Frontend's: its CMS and its media domain. */
 const firstPartyHosts = [ops.domains?.admin, ...MEDIA_HOSTS].filter((host): host is string =>
@@ -45,7 +46,9 @@ function gateEmbeds(html: string, language: string): string {
 }
 
 function gateBlocks(blocks: WpParsedBlock[], language: string): WpParsedBlock[] {
-  return blocks.map((block) => ({
+  // A YouTube `core/embed` saves only its URL: its iframe is added first, so
+  // it is gated like the one WordPress renders (src/lib/wp-embeds.ts).
+  return blocks.map(withYoutubeEmbed).map((block) => ({
     ...block,
     innerHTML: gateEmbeds(block.innerHTML ?? "", language),
     innerContent: (block.innerContent ?? []).map((piece) =>
