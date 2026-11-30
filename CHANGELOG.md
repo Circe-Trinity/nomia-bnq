@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.37.0 - 2026-11-30
+
+Previous release: v0.36.0
+
+- 922fe91 Merge pull request #167 from Quick-Release/feat/youtube-video-embed
+- 28d3ed5 feat(blocks): embed YouTube videos pasted in the editor
+- b50e170 Merge pull request #166 from Quick-Release/t3/share-link-canonical-host
+- b1ac541 fix(blocks): point the page-hero share default at the Site's /partilhe/ page
+
 ## v0.36.0 - 2026-11-13
 
 Previous release: v0.35.0
